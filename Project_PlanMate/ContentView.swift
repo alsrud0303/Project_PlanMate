@@ -8,17 +8,25 @@
 import SwiftUI
 
 struct ContentView: View {
+    @StateObject private var viewModel = TodoViewModel()
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        NavigationView {
+            VStack(spacing: 0) {
+                CalendarView(selectedDate: $viewModel.selectedDate, viewModel: viewModel)
+                
+                Divider()
+                
+                TodoListView(viewModel: viewModel)
+            }
+            .navigationTitle("PlanMate")
+            .navigationBarTitleDisplayMode(.inline)
         }
-        .padding()
     }
 }
 
-#Preview {
-    ContentView()
+struct ContentView_Previews: PreviewProvider {
+    static var previews: some View {
+        ContentView()
+    }
 }
